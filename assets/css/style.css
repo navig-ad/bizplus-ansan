@@ -359,9 +359,6 @@ h2{line-height:1.3}
 .foot{padding:64px 0 120px}
 .foot-in{gap:18px}
 .biz{gap:6px 18px}
-.operator{display:flex;align-items:center;gap:20px;padding:18px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
-.operator img{width:112px;height:auto;flex:none;opacity:.9}
-.operator p{font-size:13.5px;line-height:1.7;color:#aab4b1}
 
 @media (max-width:900px){
   .sec{padding:92px 0}
@@ -384,6 +381,19 @@ h2{line-height:1.3}
   .plan{padding:28px 24px}
   .price-title{margin-top:56px;font-size:21px}
   .who{margin-top:64px}
-  .operator{flex-direction:column;align-items:flex-start;gap:12px}
   .foot{padding:52px 0 120px}
+}
+
+/* v1.5 (11/30): 회성 소개를 푸터 위 얇은 띠로, 푸터 슬림화 */
+.operator-band{background:var(--tint);border-top:1px solid var(--line)}
+.operator{display:flex;align-items:center;justify-content:center;gap:24px;padding-top:26px;padding-bottom:26px}
+.operator img{width:120px;height:auto;flex:none}
+.operator p{font-size:14px;line-height:1.7;color:var(--muted)}
+.operator b{color:var(--ink);font-weight:700}
+.foot{padding:44px 0 48px}
+.foot-in{gap:12px}
+@media (max-width:900px){.foot{padding:40px 0 100px}}
+@media (max-width:520px){
+  .operator{flex-direction:column;gap:12px;text-align:center}
+  .foot{padding:36px 0 100px}
 }
