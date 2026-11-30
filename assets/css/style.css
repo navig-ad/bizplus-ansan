@@ -249,14 +249,10 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.25;font-weight:800;letter-spacin
 .basic-card h3{font-size:26px;margin:20px 0 8px;letter-spacing:-.01em}
 .basic-card p{color:var(--muted);font-size:17px}
 .basic-card small{display:block;margin-top:14px;font-size:13px;color:#7c8784}
-.story{margin-top:56px;background:#fff;border-radius:var(--radius);padding:40px 40px 34px;box-shadow:0 1px 0 var(--line)}
-.story h3{font-size:24px;line-height:1.35;margin-bottom:14px}
-.story p:not(.eyebrow){color:var(--muted);font-size:16px;margin-top:8px;max-width:820px}
-.story p b{color:var(--ink)}
-.story-ids{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.story-ids div{display:flex;gap:8px;align-items:baseline;background:var(--tint);border-radius:10px;padding:8px 14px;font-size:14px}
-.story-ids dt{color:var(--muted)}
-.story-ids dd{font-weight:700}
+.operator{display:flex;align-items:center;gap:28px;margin-top:48px;padding:22px 28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.operator img{width:150px;height:auto;flex:none}
+.operator p{color:var(--muted);font-size:15px;line-height:1.7}
+.operator b{color:var(--ink);font-weight:700}
 @media (max-width:900px){
   .facts-in{grid-template-columns:repeat(3,1fr)}
   .facts-in div:nth-child(3){border-left:1px solid rgba(255,255,255,.12)}
@@ -265,7 +261,8 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.25;font-weight:800;letter-spacin
   .facts span{font-size:13px}
   .basic{padding:72px 0}
   .basic-grid{grid-template-columns:1fr}
-  .story{padding:28px 22px}
+  .operator{flex-direction:column;align-items:flex-start;gap:14px;padding:22px 4px}
+  .operator img{width:130px}
 }
 @media (max-width:520px){
   .facts-in{grid-template-columns:repeat(2,1fr)}
@@ -276,3 +273,24 @@ h2{font-size:clamp(28px,4vw,42px);line-height:1.25;font-weight:800;letter-spacin
   .basic-card{padding:26px 22px}
   .basic-card h3{font-size:22px}
 }
+
+/* v1.3 (11/30): 가독성. 어색한 줄바꿈 방지, 대비·행간 보강 */
+:root{--muted:#4f5957}
+body{line-height:1.7}
+h1,h2,h3,.lead,.sub,.renewal-sub,.badge{text-wrap:balance}
+p,li,span,small,figcaption{text-wrap:pretty}
+.nw{white-space:nowrap}
+.lead span{display:block}
+.sub{font-size:18px;line-height:1.7}
+.why p,.plan p,.basic-card p{line-height:1.75}
+@media (max-width:520px){
+  .hero h1{font-size:31px;line-height:1.25}
+  .lead{font-size:16px}
+  h2{font-size:27px}
+  .sub{font-size:16px}
+  .renewal h2{font-size:26px}
+}
+.why small{display:block;margin-top:6px}
+.contact-sub .nw{display:inline-block;margin:0 6px}
+.operator p>span{display:block;margin-top:2px}
+.why p,.plan p,.basic-card p,.office-text p,.price-note,.contact .sub,.operator p>span{text-wrap:balance}
