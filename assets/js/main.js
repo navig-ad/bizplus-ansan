@@ -100,3 +100,77 @@ document.querySelectorAll('.yt').forEach(function (el) {
     hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
   }
 })();
+
+// ===== v1.11 동적 효과 =====
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement, nav = document.querySelector('.nav'), bar = document.querySelector('.progress');
+  var hero = document.querySelector('.hero');
+
+  // 1) 사진 펼침 등장 (같은 묶음은 차례로)
+  var imgSel = '.why img, .seat-photo, .office-photos img, .virtual-photo, .gallery figure, .loc-photo, .yt';
+  var irs = document.querySelectorAll(imgSel);
+  irs.forEach(function (el) {
+    el.classList.add('ir');
+    var sib = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(imgSel); });
+    el.style.setProperty('--d', Math.max(sib.indexOf(el), 0) * 90 + 'ms');
+  });
+
+  // 2) 카드 기울기 대상
+  var tilts = document.querySelectorAll('.why, .plan, .renewal-grid > div, .basic-card, .who-grid > div');
+  tilts.forEach(function (el) { el.classList.add('tilt'); });
+
+  if (reduce || !('IntersectionObserver' in window)) { irs.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  irs.forEach(function (el) { io.observe(el); });
+
+  // 등장이 끝난 카드는 기울기 반응을 바로 하도록
+  tilts.forEach(function (el) {
+    el.addEventListener('transitionend', function (ev) { if (ev.propertyName === 'opacity' && el.classList.contains('in')) el.classList.add('done'); });
+  });
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    tilts.forEach(function (el) {
+      el.addEventListener('pointermove', function (ev) {
+        var r = el.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        el.style.rotate = (0.5 - y) + ' ' + (x - 0.5) + ' 0 6deg';
+        el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function () { el.style.rotate = ''; });
+    });
+  }
+
+  // 3) 스크롤: 진행바, 메뉴 그림자, 첫 화면 패럴랙스, 사진 패럴랙스
+  var pxImgs = Array.prototype.slice.call(document.querySelectorAll('.seat-photo img, .gallery figure img, .loc-photo img, .virtual-photo img'));
+  pxImgs.forEach(function (i) { i.classList.add('px'); });
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, h = root.scrollHeight - window.innerHeight, vh = window.innerHeight;
+    if (bar) bar.style.setProperty('--p', h > 0 ? (y / h).toFixed(4) : 0);
+    if (nav) nav.classList.toggle('scrolled', y > 10);
+    if (hero && y < vh * 1.2) hero.style.setProperty('--sy', y.toFixed(0));
+    pxImgs.forEach(function (i) {
+      var r = i.parentElement.getBoundingClientRect();
+      if (r.bottom < -50 || r.top > vh + 50) return;
+      var c = (r.top + r.height / 2 - vh / 2) / vh;  // -1 ~ 1
+      i.style.setProperty('--py', (Math.max(-1, Math.min(1, c)) * -r.height * 0.04).toFixed(1));
+    });
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // 4) 지금 보고 있는 섹션의 메뉴에 밑줄
+  var links = {};
+  document.querySelectorAll('.menu a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var so = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function (k) { links[k].classList.toggle('on', k === e.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  Object.keys(links).forEach(function (k) { var s = document.getElementById(k); if (s) so.observe(s); });
+})();
