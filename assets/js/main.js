@@ -20,3 +20,83 @@ document.querySelectorAll('.yt').forEach(function (el) {
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
   window.addEventListener('resize', function () { if (window.innerWidth > 900) set(false); });
 })();
+
+// ===== v1.8 인터랙션: 제목 단어 등장, 스크롤 등장, 첫 화면 숫자·심볼마크 =====
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1) 제목을 단어 단위로 나눠 차례로 떠오르게
+  function splitWords(el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.textContent.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = p;
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') { walk(n); }
+      });
+    })(el);
+    el.classList.add('split');
+  }
+  var heads = document.querySelectorAll('.hero h1, main h2');
+  heads.forEach(splitWords);
+  var h1 = document.querySelector('.hero h1'); if (h1) h1.style.setProperty('--base', '250ms');
+
+  // 2) 스크롤하면 아래에서 올라오는 요소 (같은 묶음은 차례로)
+  var sel = '.hero .badge, .hero-list li, .hero-pts li, .hero-cta, .eyebrow, .renewal-eyebrow, .sub, .renewal-sub, .renewal-grid > div, .basic-card, .why, .plan, .price-title, .price-note, .who h3, .ways li, .c-card, .contact-sub, .kakao-big, .facts-in > div, .steps li';
+  var rvs = Array.prototype.filter.call(document.querySelectorAll(sel), function (el) { return !el.parentElement.closest('.rv'); });
+  rvs.forEach(function (el) {
+    el.classList.add('rv');
+    var sib = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.matches(sel); });
+    var idx = sib.indexOf(el);
+    var base = el.closest('.hero') ? 500 : 0;
+    el.style.setProperty('--d', (base + Math.max(idx, 0) * 110) + 'ms');
+  });
+
+  // 3) 첫 화면 숫자 올라가기 (12석, 24시간, 20년)
+  function countUp(b, delay) {
+    var m = b.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+    var to = +m[2], t0 = null, dur = 1300;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      b.textContent = m[1] + Math.round(to * e) + m[3];
+      if (p < 1) requestAnimationFrame(step);
+    }
+    b.textContent = m[1] + '0' + m[3];
+    setTimeout(function () { requestAnimationFrame(step); }, delay == null ? 900 : delay);
+  }
+
+  var targets = Array.prototype.slice.call(heads).concat(rvs);
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); var n = e.target.matches('.facts-in > div') && e.target.querySelector('strong'); if (n) countUp(n, 150); } });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+    document.querySelectorAll('.hero-list b').forEach(countUp);
+  }
+
+  // 4) 첫 화면 심볼마크가 마우스를 살짝 따라 움직임
+  var hero = document.querySelector('.hero');
+  if (hero && !reduce && window.matchMedia('(pointer: fine)').matches) {
+    var raf = 0;
+    hero.addEventListener('pointermove', function (ev) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+        hero.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      });
+    });
+    hero.addEventListener('pointerleave', function () { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+  }
+})();
