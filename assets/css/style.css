@@ -553,3 +553,4 @@ h2{line-height:1.3}
 @media (max-width:900px){.sym-1{width:84px;right:6%;bottom:auto;top:11%}.sym-2{width:34px;right:34%;top:8%}}
 @media (prefers-reduced-motion:reduce){.sym{animation:none;opacity:1}.sym .sa-g,.sym .st{animation:none!important}.sym-in{transform:none!important}}
 .sym .sa-g{transform-box:fill-box}
+.hero-mark{display:none}
