@@ -174,3 +174,30 @@ document.querySelectorAll('.yt').forEach(function (el) {
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(links).forEach(function (k) { var s = document.getElementById(k); if (s) so.observe(s); });
 })();
+
+// ===== v1.13 심볼 인터랙션: 마우스를 바라보듯 살짝 기울고, 가까이 오면 커지며 화살표가 뻗음 =====
+(function () {
+  var hero = document.querySelector('.hero'), syms = document.querySelectorAll('.sym');
+  if (!hero || !syms.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return;
+  var raf = 0, px = 0, py = 0;
+  function update() {
+    raf = 0;
+    syms.forEach(function (s, i) {
+      var r = s.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var dx = px - cx, dy = py - cy, d = Math.sqrt(dx * dx + dy * dy), k = i === 0 ? 0.03 : 0.05;
+      var lim = function (v, m) { return Math.max(-m, Math.min(m, v)); };
+      var inner = s.firstElementChild;
+      inner.style.setProperty('--tx', lim(dx * k, 18).toFixed(1) + 'px');
+      inner.style.setProperty('--ty', lim(dy * k, 18).toFixed(1) + 'px');
+      inner.style.setProperty('--rot', lim(dx / 60, 10).toFixed(1) + 'deg');
+      var near = d < Math.max(220, r.width * 1.6);
+      inner.style.setProperty('--sc', near ? 1.1 : 1);
+      s.classList.toggle('near', near);
+    });
+  }
+  hero.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(update); });
+  hero.addEventListener('pointerleave', function () {
+    syms.forEach(function (s) { var n = s.firstElementChild; ['--tx', '--ty', '--rot', '--sc'].forEach(function (p) { n.style.removeProperty(p); }); s.classList.remove('near'); });
+  });
+})();
