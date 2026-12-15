@@ -130,17 +130,7 @@ document.querySelectorAll('.yt').forEach(function (el) {
   tilts.forEach(function (el) {
     el.addEventListener('transitionend', function (ev) { if (ev.propertyName === 'opacity' && el.classList.contains('in')) el.classList.add('done'); });
   });
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    tilts.forEach(function (el) {
-      el.addEventListener('pointermove', function (ev) {
-        var r = el.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
-        el.style.rotate = (0.5 - y) + ' ' + (x - 0.5) + ' 0 6deg';
-        el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
-        el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
-      });
-      el.addEventListener('pointerleave', function () { el.style.rotate = ''; });
-    });
-  }
+  // (v1.15) 카드 기울기 반응은 차분한 호버를 위해 없앰
 
   // 3) 스크롤: 진행바, 메뉴 그림자, 첫 화면 패럴랙스, 사진 패럴랙스
   var pxImgs = Array.prototype.slice.call(document.querySelectorAll('.seat-photo img, .gallery figure img, .loc-photo img, .virtual-photo img'));
