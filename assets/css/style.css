@@ -529,3 +529,27 @@ h2{line-height:1.3}
 /* ===== v1.12 첫 화면 사진 살짝 블러: 앞의 글자·버튼이 돋보이게 (대표 지시) ===== */
 .hero-bg{filter:blur(3px) brightness(.96);scale:1.04}
 @media (max-width:900px){.hero-bg{filter:blur(2px) brightness(.96)}}
+
+/* ===== v1.13 (대표 지시): 티커 제거, 심볼 2개 인터랙티브, 심볼 속 오른쪽 화살표 강조 ===== */
+.ticker{display:none}
+.hm{display:none}
+.sym{position:absolute;opacity:0;animation:symIn 1.8s cubic-bezier(.2,.7,.2,1) .9s forwards}
+.sym-1{width:clamp(120px,12vw,180px);right:8%;bottom:15%}
+.sym-2{width:clamp(42px,3.6vw,60px);right:25%;top:22%;animation-delay:1.4s}
+.sym-in{transform:translate3d(var(--tx,0px),var(--ty,0px),0) rotate(var(--rot,0deg)) scale(var(--sc,1));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.sym svg{display:block;width:100%;height:auto;overflow:visible}
+.sym .sb{fill:#f9bb04;opacity:.3;transition:opacity .5s}
+.sym .sa{fill:#ffc61a;transform-box:fill-box;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.sym .st{fill:#f9bb04;opacity:0;transform-box:fill-box}
+.sym .sa-g{animation:arrowGo 4.2s cubic-bezier(.5,0,.3,1) infinite}
+.sym .sa-g .st{animation:arrowTrail 4.2s cubic-bezier(.5,0,.3,1) infinite}
+.sym-2 .sa-g,.sym-2 .sa-g .st{animation-delay:1.6s}
+@keyframes symIn{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes arrowGo{0%,58%,100%{transform:translateX(0)}72%{transform:translateX(9%)}86%{transform:translateX(0)}}
+@keyframes arrowTrail{0%,58%,100%{opacity:0;transform:translateX(0)}70%{opacity:.35;transform:translateX(-6%)}84%{opacity:0;transform:translateX(-14%)}}
+/* 마우스가 가까이 오면: 심볼이 커지고 화살표가 오른쪽으로 뻗음 */
+.sym.near .sb{opacity:.45}
+.sym.near .sa{transform:translateX(16%)}
+@media (max-width:900px){.sym-1{width:84px;right:6%;bottom:auto;top:11%}.sym-2{width:34px;right:34%;top:8%}}
+@media (prefers-reduced-motion:reduce){.sym{animation:none;opacity:1}.sym .sa-g,.sym .st{animation:none!important}.sym-in{transform:none!important}}
+.sym .sa-g{transform-box:fill-box}
