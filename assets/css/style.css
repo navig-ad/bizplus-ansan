@@ -554,3 +554,21 @@ h2{line-height:1.3}
 @media (prefers-reduced-motion:reduce){.sym{animation:none;opacity:1}.sym .sa-g,.sym .st{animation:none!important}.sym-in{transform:none!important}}
 .sym .sa-g{transform-box:fill-box}
 .hero-mark{display:none}
+
+
+/* ===== v1.15 (대표 지시): 마우스 포인터를 심볼마크로, 호버는 차분하게 ===== */
+/* 포인터: 기본은 노란 심볼, 누를 수 있는 곳은 짙은 초록 심볼 (가운데가 클릭 지점) */
+@media (pointer:fine){
+  html,body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%22190%20190%20620%20620%22%3E%3Cg%20fill%3D%22%231d3d39%22%20stroke%3D%22%231d3d39%22%20stroke-width%3D%2240%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M433%2C433V282.5A66.5%2C66.5%200%200%201%20566%2C282.5V433Z%22/%3E%3Cpath%20d%3D%22M566%2C433H717.5A66.5%2C66.5%200%200%201%20717.5%2C566H566Z%22/%3E%3Cpath%20d%3D%22M282.5%2C433H433A133%2C133%200%200%201%20566%2C566V717.5A66.5%2C66.5%200%200%201%20433%2C717.5V599A33%2C33%200%200%200%20400%2C566H282.5A66.5%2C66.5%200%200%201%20282.5%2C433Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23f9bb04%22%3E%3Cpath%20d%3D%22M433%2C433V282.5A66.5%2C66.5%200%200%201%20566%2C282.5V433Z%22/%3E%3Cpath%20d%3D%22M566%2C433H717.5A66.5%2C66.5%200%200%201%20717.5%2C566H566Z%22/%3E%3Cpath%20d%3D%22M282.5%2C433H433A133%2C133%200%200%201%20566%2C566V717.5A66.5%2C66.5%200%200%201%20433%2C717.5V599A33%2C33%200%200%200%20400%2C566H282.5A66.5%2C66.5%200%200%201%20282.5%2C433Z%22/%3E%3C/g%3E%3C/svg%3E") 13 13,auto}
+  a,button,[role=button],label,summary,.yt,.btn{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%2230%22%20viewBox%3D%22190%20190%20620%20620%22%3E%3Cg%20fill%3D%22%23f9bb04%22%20stroke%3D%22%23f9bb04%22%20stroke-width%3D%2240%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M433%2C433V282.5A66.5%2C66.5%200%200%201%20566%2C282.5V433Z%22/%3E%3Cpath%20d%3D%22M566%2C433H717.5A66.5%2C66.5%200%200%201%20717.5%2C566H566Z%22/%3E%3Cpath%20d%3D%22M282.5%2C433H433A133%2C133%200%200%201%20566%2C566V717.5A66.5%2C66.5%200%200%201%20433%2C717.5V599A33%2C33%200%200%200%20400%2C566H282.5A66.5%2C66.5%200%200%201%20282.5%2C433Z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%231d3d39%22%3E%3Cpath%20d%3D%22M433%2C433V282.5A66.5%2C66.5%200%200%201%20566%2C282.5V433Z%22/%3E%3Cpath%20d%3D%22M566%2C433H717.5A66.5%2C66.5%200%200%201%20717.5%2C566H566Z%22/%3E%3Cpath%20d%3D%22M282.5%2C433H433A133%2C133%200%200%201%20566%2C566V717.5A66.5%2C66.5%200%200%201%20433%2C717.5V599A33%2C33%200%200%200%20400%2C566H282.5A66.5%2C66.5%200%200%201%20282.5%2C433Z%22/%3E%3C/g%3E%3C/svg%3E") 15 15,pointer}
+}
+/* 호버 효과 줄이기: 기울기·빛반사·단어 들림 없앰 */
+.tilt{rotate:none!important;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),translate .35s ease,box-shadow .35s ease}
+.tilt::after{display:none}
+.tilt:hover{translate:0 -3px;box-shadow:0 10px 26px rgba(20,40,36,.08)}
+.split.in .w:hover{transform:none!important;color:inherit!important}
+.gallery img{transition:transform .9s ease}
+.gallery figure:hover img{transform:scale(1.02)}
+.gallery figure:hover figcaption{transform:none;background:rgba(255,255,255,.92)}
+.btn:hover{transform:none;filter:brightness(.97)}
+.c-card:hover{transform:none}
