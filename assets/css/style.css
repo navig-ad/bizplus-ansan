@@ -572,3 +572,16 @@ h2{line-height:1.3}
 .gallery figure:hover figcaption{transform:none;background:rgba(255,255,255,.92)}
 .btn:hover{transform:none;filter:brightness(.97)}
 .c-card:hover{transform:none}
+
+/* ===== v1.16 (대표 지시): 대문 사진에 은은한 흐름 ===== */
+/* 1) 사진이 아주 천천히 옆으로 흘러감 (40초 왕복) */
+.hero-bg{animation:heroZoom 2.6s cubic-bezier(.2,.7,.2,1) both,heroDrift 40s ease-in-out 2.6s infinite alternate}
+@keyframes heroDrift{from{transform:scale(1) translateX(0)}to{transform:scale(1.05) translateX(-1.6%)}}
+/* 2) 부드러운 빛이 사진 위를 천천히 지나감 */
+.hero-shade::before,.hero-shade::after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(40px)}
+.hero-shade::before{width:60vw;height:60vw;left:-30vw;top:-25vw;background:radial-gradient(circle,rgba(255,236,170,.22),transparent 62%);animation:heroGlowA 26s ease-in-out infinite alternate}
+.hero-shade::after{width:46vw;height:46vw;right:-20vw;top:5vw;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);animation:heroGlowB 32s ease-in-out infinite alternate}
+@keyframes heroGlowA{from{transform:translate(0,0)}to{transform:translate(55vw,12vw)}}
+@keyframes heroGlowB{from{transform:translate(0,0)}to{transform:translate(-50vw,-6vw)}}
+.hero-shade{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.hero-bg{animation:none!important}.hero-shade::before,.hero-shade::after{animation:none}}
